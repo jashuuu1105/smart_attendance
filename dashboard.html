@@ -1,0 +1,142 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Attendance</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background-color: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .welcome {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #764ba2;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .card-desc {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Smart Attendance</div>
+        <button class="logout-btn" onclick="location.href='/logout'">Logout</button>
+    </div>
+    
+    <div class="container">
+        <div class="welcome">
+            <h2>Welcome to Smart Attendance</h2>
+            <p>Automated attendance tracking using facial recognition technology</p>
+        </div>
+        
+        <div class="cards">
+            <a href="{{ url_for('face_recognition_page') }}">
+                <div class="card">
+                    <div class="card-icon">📷</div>
+                    <div class="card-title">Mark Attendance</div>
+                    <div class="card-desc">Use camera to record student presence</div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('add_student') }}">
+                <div class="card">
+                    <div class="card-icon">➕</div>
+                    <div class="card-title">Add Student</div>
+                    <div class="card-desc">Register new students in the system</div>
+                </div>
+            </a>
+            
+            <a href="{{ url_for('student_details') }}">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">View Records</div>
+                    <div class="card-desc">Check student details and attendance</div>
+                </div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
